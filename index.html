@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>To Do List</h1>
+    <div class="list">
+      <input type="text" placeholder="To do list" />
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRwTU_U5aBW8nDBoHamlyDphaiRf_4YgvGzg&s"
+        class="plus"
+      />
+    </div>
+    <style>
+      body {
+        font-family: sans-serif;
+      }
+      .plus {
+        width: 20px;
+        cursor: pointer;
+      }
+      .list {
+        display: flex;
+        width: 50%;
+        background-color: transparent;
+        border: 1px solid black;
+        padding: 10px;
+        border-radius: 10px;
+      }
+      input {
+        border: none;
+        outline: none;
+        width: 100%;
+      }
+    </style>
+    <script>
+      const input = document.querySelector("input");
+      const plus = document.querySelector(".plus");
+
+      plus.addEventListener("click", function () {
+        let text = input.value;
+
+        const div = document.createElement("div");
+        div.style.display = "flex";
+        div.style.justifyContent = "space-between";
+        div.style.alignItems = "center";
+        div.style.borderRadius = "10px";
+        div.style.margin = "10px";
+        div.style.padding = "20px";
+
+        const p = document.createElement("p");
+        p.textContent = text;
+
+        const deleteBtn = document.createElement("img");
+        deleteBtn.src =
+          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaANiN5TlzELQAjAWSbqQasLrNhZjIWZfYjg&s";
+        deleteBtn.classList.add("icon-delete");
+        deleteBtn.style.width = "20px";
+        deleteBtn.style.cursor = "pointer";
+
+        deleteBtn.addEventListener("click", function () {
+          div.remove();
+        });
+
+        div.appendChild(p);
+        div.appendChild(deleteBtn);
+
+        document.body.appendChild(div);
+      });
+    </script>
+  </body>
+</html>
